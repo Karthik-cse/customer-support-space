@@ -24,7 +24,8 @@ def run_app():
         server_name="0.0.0.0",   # Needed for Hugging Face Spaces
         server_port=7860,
         ssr_mode=False,           # Disable SSR to avoid asyncio warnings
-        share=False               # Set True if you want a public link
+        share=True
+        prevent_thread_lock=True             # Set True if you want a public link
     )
 
 if __name__ == "__main__":
