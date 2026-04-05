@@ -1,5 +1,4 @@
 # requirements.txt
-git+https://github.com/OpenEnvAI/openenv-core.git@main
 gradio==6.11.0
 uvicorn>=0.14.0
 websockets>=10.4
