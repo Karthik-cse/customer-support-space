@@ -1,32 +1,18 @@
 import gradio as gr
-from openenv_core import BaseEnv, ObservationType, ActionType, RewardType  # your env
-from my_env.my_env_v4 import MyEnvV4Env, MyEnvV4Action  # your custom classes
+from openenv_core import MyEnvV4Env  # your environment
 
-# Example: Create environment instance
-env = MyEnvV4Env()
-
-def handle_email_input(email_text):
-    # Your processing logic
-    action = MyEnvV4Action(classification="high", response=f"Received: {email_text}")
-    return action.response
-
-# Gradio interface
+# Your demo/app code
 demo = gr.Interface(
-    fn=handle_email_input,
-    inputs=gr.Textbox(lines=2, placeholder="Enter your email here..."),
-    outputs=gr.Textbox(label="Response"),
-    title="OpenEnv Customer Support",
-    description="Enter email text to get automated customer support response."
+    fn=lambda x: x,
+    inputs="text",
+    outputs="text",
+    title="My OpenEnv Demo"
 )
 
-def run_app():
-    demo.launch(
-        server_name="0.0.0.0",   # Needed for Hugging Face Spaces
-        server_port=7860,
-        ssr_mode=False,           # Disable SSR to avoid asyncio warnings
-        share=True,
-        prevent_thread_lock=True             # Set True if you want a public link
-    )
-
 if __name__ == "__main__":
-    run_app()
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=7860,
+        ssr_mode=False,  # disables experimental SSR to avoid warnings
+        prevent_thread_lock=True  # optional, cleaner shutdown
+    )
