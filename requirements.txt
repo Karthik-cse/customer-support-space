@@ -1,4 +1,4 @@
-openenv-core>=0.6.0
+openenv-core<=0.2.3
 gradio>=3.39.0
 numpy
 pydantic>=2.0
