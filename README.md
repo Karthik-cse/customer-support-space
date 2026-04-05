@@ -4,8 +4,8 @@ emoji: 🤖
 colorFrom: blue
 colorTo: green
 sdk: gradio
-sdk_version: "3.39.0"
-python_version: "3.12"
+sdk_version: 6.11.0
+python_version: '3.12'
 app_file: server/app.py
 pinned: false
 ---
