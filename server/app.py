@@ -1,39 +1,31 @@
-# server/app.py
-from my_env.my_env_v4 import MyEnvV4Env, MyEnvV4Action  # your environment classes
 import gradio as gr
+from openenv_core import BaseEnv, ObservationType, ActionType, RewardType  # your env
+from my_env.my_env_v4 import MyEnvV4Env, MyEnvV4Action  # your custom classes
 
-# Initialize your environment
+# Example: Create environment instance
 env = MyEnvV4Env()
 
-# Example function to interact with the environment
-def handle_email(email_text):
-    """
-    Simulate the environment's response for a given email text.
-    Returns classification and response.
-    """
-    action = env.step(email_text)  # assume step() method exists
-    classification = action.classification
-    response = action.response
-    return classification, response
+def handle_email_input(email_text):
+    # Your processing logic
+    action = MyEnvV4Action(classification="high", response=f"Received: {email_text}")
+    return action.response
 
-# Create Gradio interface
-with gr.Blocks() as demo:
-    gr.Markdown("## OpenEnv Customer Support Environment")
-    email_input = gr.Textbox(label="Enter customer email text")
-    classification_output = gr.Textbox(label="Classification")
-    response_output = gr.Textbox(label="Suggested Response")
-    submit_btn = gr.Button("Submit")
+# Gradio interface
+demo = gr.Interface(
+    fn=handle_email_input,
+    inputs=gr.Textbox(lines=2, placeholder="Enter your email here..."),
+    outputs=gr.Textbox(label="Response"),
+    title="OpenEnv Customer Support",
+    description="Enter email text to get automated customer support response."
+)
 
-    submit_btn.click(
-        fn=handle_email,
-        inputs=email_input,
-        outputs=[classification_output, response_output]
+def run_app():
+    demo.launch(
+        server_name="0.0.0.0",   # Needed for Hugging Face Spaces
+        server_port=7860,
+        ssr_mode=False,           # Disable SSR to avoid asyncio warnings
+        share=False               # Set True if you want a public link
     )
 
-# Wrap the launch in a function
-def run_app():
-    demo.launch(server_name="0.0.0.0", server_port=7860)
-
-# Required for Hugging Face Spaces
 if __name__ == "__main__":
     run_app()
