@@ -1,4 +1,5 @@
-openenv-core<=0.2.3
-gradio>=3.39.0
-numpy
-pydantic>=2.0
+# requirements.txt
+git+https://github.com/OpenEnvAI/openenv-core.git@main
+gradio==6.11.0
+uvicorn>=0.14.0
+websockets>=10.4
