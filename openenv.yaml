@@ -1,0 +1,14 @@
+name: openenv-customer-support
+description: Email triage environment for AI agent training
+author: Karthik R
+version: "0.1.0"
+action_type: structured
+observation_type: structured
+reward_type: scalar
+tasks:
+  - name: easy
+    description: Classify and respond to simple emails
+  - name: medium
+    description: Handle more complex email requests
+  - name: hard
+    description: Handle multi-step or ambiguous emails

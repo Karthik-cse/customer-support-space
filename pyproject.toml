@@ -1,0 +1,50 @@
+# pyproject.toml
+
+[project]
+name = "openenv-customer-support"
+version = "0.1.0"
+description = "OpenEnv environment simulating email triage for customer support"
+authors = [
+    { name = "Karthik R", email = "your-email@example.com" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+
+# Dependencies required by your environment
+dependencies = [
+    "openenv-core>=0.2.3",
+    "pydantic>=2.12",
+    "uvicorn>=0.22.0",
+    "httpx>=0.24.0",
+]
+
+# Optional: specify console scripts (multi-mode server entry)
+[project.scripts]
+server = "server.app:main"
+# Optional metadata
+keywords = ["openenv", "customer support", "email triage", "RL"]
+
+# Classifiers (optional)
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Operating System :: OS Independent",
+]
+
+# Use setuptools build backend
+[build-system]
+requires = ["setuptools>=61.0", "wheel", "build"]
+build-backend = "setuptools.build_meta"
+
+# Setuptools package discovery
+[tool.setuptools.packages.find]
+where = ["src"]  # search for packages inside src/
+
+# Optional: include README and other files
+[tool.setuptools.include-package-data]
+include = true
+
+# Optional: project URLs
+[project.urls]
+homepage = "https://huggingface.co/spaces/your-space-name"
+repository = "https://github.com/your-github-repo/openenv-customer-support"
+documentation = "https://github.com/your-github-repo/openenv-customer-support#readme"
