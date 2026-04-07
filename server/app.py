@@ -1,6 +1,12 @@
+import asyncio
+import sys
 import gradio as gr
 from openenv_core import BaseEnv, ObservationType, ActionType, RewardType  # your env
 from my_env.my_env_v4 import MyEnvV4Env, MyEnvV4Action  # your custom classes
+# Fix asyncio cleanup error (Python 3.12 + HF Spaces)
+if sys.platform != "win32":
+    asyncio.set_event_loop_policy(asyncio.DefaultEventLoopPolicy())
+
 
 # Example: Create environment instance
 env = MyEnvV4Env()
@@ -23,8 +29,9 @@ def run_app():
     demo.launch(
         server_name="0.0.0.0",   # Needed for Hugging Face Spaces
         server_port=7860,
-        ssr_mode=False,           # Disable SSR to avoid asyncio warnings
-        share=False               # Set True if you want a public link
+        show_error=True
+        ssr_mode=False           # Disable SSR to avoid asyncio warnings
+                      # Set True if you want a public link
     )
 
 if __name__ == "__main__":
