@@ -29,7 +29,7 @@ def run_app():
     demo.launch(
         server_name="0.0.0.0",   # Needed for Hugging Face Spaces
         server_port=7860,
-        show_error=True
+        show_error=True,
         ssr_mode=False           # Disable SSR to avoid asyncio warnings
                       # Set True if you want a public link
     )
